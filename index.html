@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy GF Day Palak 💖</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+      height: 100vh;
+      position: relative;
+    }
+
+    .container {
+      padding: 20px;
+      margin-top: 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.5em;
+      animation: fadeIn 2s ease-in-out;
+      color: #fffbe0;
+      text-shadow: 2px 2px #ff6f91;
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 1.2em;
+      max-width: 90%;
+      margin-left: auto;
+      margin-right: auto;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    .counter {
+      margin-top: 30px;
+      font-size: 1.4em;
+      font-weight: bold;
+      animation: pulse 2s infinite;
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 12px 24px;
+      font-size: 1em;
+      background-color: #ff6f91;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      color: white;
+      transition: transform 0.3s ease, background 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255, 111, 145, 0.5);
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background-color: #ff4e7a;
+    }
+
+    .surprise {
+      display: none;
+      margin-top: 30px;
+      font-size: 1.3em;
+      animation: fadeIn 2s ease-in-out;
+      color: #fff;
+      font-weight: 600;
+      text-shadow: 1px 1px #ff6f91;
+    }
+
+    /* Floating Hearts */
+    .hearts-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hearts-container .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(45deg);
+      animation: floatHearts 10s infinite linear;
+      opacity: 0.7;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -10px;
+      top: 0;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes floatHearts {
+      0% {
+        bottom: -20px;
+        left: 50%;
+        opacity: 0.7;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        bottom: 100%;
+        left: calc(50% + 100px);
+        opacity: 0;
+      }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: #fff;
+      opacity: 0.8;
+      animation: confettiFall 3s linear infinite;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-10px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Happy National Girlfriend Day, Palak 💕</h1>
+    <p class="message">
+      From the moment we started dating on <strong>March 14</strong>, every day has been special.<br>
+      Though miles apart, you're always close to my heart. ❤️
+    </p>
+    <div class="counter">
+      We've been together for <span id="days-count"></span> days!
+    </div>
+    <button onclick="showSurprise()">Click for Surprise 🎁</button>
+    <div class="surprise" id="surprise">
+      I love you more every single day, Palak 💖 – Yours forever, Vishal.
+    </div>
+  </div>
+
+  <!-- Floating Hearts -->
+  <div class="hearts-container">
+    <span class="heart" style="left: 10%; animation-delay: 0s;"></span>
+    <span class="heart" style="left: 30%; animation-delay: 2s;"></span>
+    <span class="heart" style="left: 50%; animation-delay: 4s;"></span>
+    <span class="heart" style="left: 70%; animation-delay: 6s;"></span>
+    <span class="heart" style="left: 90%; animation-delay: 8s;"></span>
+  </div>
+
+  <!-- Confetti Container -->
+  <div class="confetti" id="confetti"></div>
+
+  <script>
+    // Calculate days since March 14
+    const startDate = new Date('2025-03-14');
+    const today = new Date();
+    const timeDiff = today - startDate;
+    const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+    document.getElementById('days-count').innerText = days;
+
+    // Show Surprise and trigger confetti
+    function showSurprise() {
+      const surprise = document.getElementById('surprise');
+      surprise.style.display = 'block';
+      launchConfetti();
+    }
+
+    // Confetti Animation
+    function launchConfetti() {
+      const confettiContainer = document.getElementById('confetti');
+      for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti-piece');
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.backgroundColor = randomColor();
+        confetti.style.animationDuration = 2 + Math.random() * 3 + 's';
+        confettiContainer.appendChild(confetti);
+
+        // Remove confetti after animation
+        setTimeout(() => {
+          confetti.remove();
+        }, 4000);
+      }
+    }
+
+    function randomColor() {
+      const colors = ['#ff6f91', '#ffcc70', '#ff9a9e', '#fbc2eb', '#a18cd1'];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+  </script>
+</body>
+</html>
